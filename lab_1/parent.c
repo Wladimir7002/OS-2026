@@ -58,8 +58,6 @@ static pid_t spawn_child(const char *progpath, int in_fd, int out_fd) {
         exit(EXIT_FAILURE);
     }
     case 0: {
-        say("", (uint32_t)getpid(), ": I'm a child");
-
         if (dup2(in_fd, STDIN_FILENO) < 0) exit(EXIT_FAILURE);
         if (dup2(out_fd, STDOUT_FILENO) < 0) exit(EXIT_FAILURE);
 
@@ -79,7 +77,6 @@ static pid_t spawn_child(const char *progpath, int in_fd, int out_fd) {
         exit(EXIT_FAILURE);
     }
     default:
-        say("", (uint32_t)getpid(), ": I'm a parent");
         return child;
     }
 }
@@ -139,7 +136,7 @@ int main(int argc, char **argv) {
     for (;;) {
         char *line = NULL;
         ssize_t len = read_line(STDIN_FILENO, &line);
-        if (len < 0) break; /* EOF */
+        if (len < 0) break;
 
         int dst = (len > 10) ? p2[1] : p1[1];
         write_all(dst, line, (size_t)len);
