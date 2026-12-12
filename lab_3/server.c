@@ -139,7 +139,7 @@ int main(void) {
     for (;;) {
         char *line = NULL;
         ssize_t len = read_line(STDIN_FILENO, &line);
-        if (len < 0) break;      /* EOF на stdin */
+        if (len < 0) break;
         if ((size_t)len >= MAX_LINE) {
             len = MAX_LINE - 1;
             line[len] = '\0';
