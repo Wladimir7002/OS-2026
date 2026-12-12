@@ -15,7 +15,7 @@
 #define SHM_MODE 0600
 
 struct shm_slot {
-    int    has_data;   /* 1 — данные, 0 — пусто, -1 — EOF sentinel */
+    int    has_data; 
     size_t len;
     char   data[MAX_LINE];
 };
