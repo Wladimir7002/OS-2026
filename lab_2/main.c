@@ -35,7 +35,9 @@ static void max_triangle_seq(Point *pts, int n,
         for (int j = i + 1; j < n - 1; j++)
             for (int k = j + 1; k < n; k++) {
                 double s = triangle_area(pts[i], pts[j], pts[k]);
-                if (s > *max_area) { *max_area = s; *bi = i; *bj = j; *bk = k; }
+                if (s > *max_area) {
+                    *max_area = s; *bi = i; *bj = j; *bk = k;
+                }
             }
 }
 
