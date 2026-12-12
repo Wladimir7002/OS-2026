@@ -1,4 +1,4 @@
-Создать Makefile:
+Создать `Makefile`:
 
 ```
 CC      = gcc
